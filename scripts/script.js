@@ -1,12 +1,28 @@
-// Menu data structure
+/* Menu data structure
 var menuLinks = [
   { text: 'about', href: '/about' },
   { text: 'catalog', href: '/catalog' },
   { text: 'orders', href: '/orders' },
   { text: 'account', href: '/account' },
-  //{ text: 'Menu', href: '/Menu' }
-]; 
-
+];
+*/
+var menuLinks = [
+  {text: 'about', href: '/about'},
+  {text: 'catalog', href: '#', subLinks: [
+    {text: 'all', href: '/catalog/all'},
+    {text: 'top selling', href: '/catalog/top'},
+    {text: 'search', href: '/catalog/search'},
+  ]},
+  {text: 'orders', href: '#' , subLinks: [
+    {text: 'new', href: '/orders/new'},
+    {text: 'pending', href: '/orders/pending'},
+    {text: 'history', href: '/orders/history'},
+  ]},
+  {text: 'account', href: '#', subLinks: [
+    {text: 'profile', href: '/account/profile'},
+    {text: 'sign out', href: '/account/signout'},
+  ]},
+];
 
 //Part 1 --------------------------------------------------------------------------------
 // : Select and cache the <main> element in a variable named mainEl.
@@ -77,4 +93,55 @@ subMenuEL.style.backgroundColor="var(--sub-menu-bg)";
 //Add the class of flex-around to the subMenuEl element.
 //console.log(mainEl); 
 subMenuEL.classList.add("flex-around");
+
+
+//subMenuEl.style.position = 'absolute';
+//subMenuEl.style.top = '0';
+
+
+//Part 4: Adding Menu Interaction
+//Select and cache the all of the <a> elements inside of topMenuEl in a variable named topMenuLinks.
+// Select and cache all <a> elements inside topMenuEl
+
+// Part 4: Add click event listener to topMenuEl
+topMenuEl.addEventListener('click', function (event) {
+  event.preventDefault();
+
+  if (event.target.tagName !== 'A') return;
+
+  const clickedText = event.target.textContent.toLowerCase();
+  const clickedLink = menuLinks.find(link => link.text === clickedText);
+
+  // Remove active class from all top menu links
+  const topMenuLinks = topMenuEl.querySelectorAll('a');
+  topMenuLinks.forEach(link => {
+    link.classList.remove('active');
+    link.style.backgroundColor = '';
+    link.style.fontWeight = '';
+    link.style.color = '#fff';
+  });
+
+  // Add active class to clicked link
+  event.target.classList.add('active');
+  event.target.style.backgroundColor = 'var(--sub-menu-bg)';
+  event.target.style.color = 'var(--main-bg)';
+  
+  // Clear submenu
+  subMenuEL.innerHTML = '';
+
+  if (clickedLink && clickedLink.subLinks) {
+    subMenuEL.style.top = '3rem';
+    for (let subLink of clickedLink.subLinks) {
+      const subMenuItem = document.createElement('a');
+      subMenuItem.setAttribute('href', subLink.href);
+      subMenuItem.textContent = subLink.text;
+      subMenuEL.appendChild(subMenuItem);
+    }
+  } else {
+    // Special case for ABOUT
+    subMenuEL.style.top = '0';
+    mainEl.innerHTML = `<h1>${clickedText.charAt(0).toUpperCase() + clickedText.slice(1)}</h1>`;
+  }
+});
+
 

@@ -6,7 +6,7 @@
 :root {
   --main-bg: #4a4e4d;
   --top-menu-bg: #0e9aa7;
-  --sub-menu-bg: #2e676b;
+  --sub-menu-bg: #80c6ca;
 }
 
 body {
@@ -60,6 +60,7 @@ nav a.active {
 	background-color: var(--sub-menu-bg);
 	color: var(--main-bg);
 }
+
 
 
 
