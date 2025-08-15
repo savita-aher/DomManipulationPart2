@@ -144,4 +144,20 @@ topMenuEl.addEventListener('click', function (event) {
   }
 });
 
+subMenuEL.addEventListener('click', function (event) {
+  event.preventDefault(); // Step 1: Prevent default link behavior
 
+  if (event.target.tagName !== 'A') return; // Step 2: Exit if not an <a> element
+
+  console.log(event.target.textContent.toLowerCase()); // Step 3: Log clicked link text
+
+  subMenuEL.style.top = '0'; // Step 4: Hide submenu
+
+  // Step 5: Remove 'active' class from all top menu links
+  const topMenuLinks = topMenuEl.querySelectorAll('a');
+  topMenuLinks.forEach(link => link.classList.remove('active'));
+
+  // Step 6: Update mainEl content with clicked submenu item
+  const clickedText = event.target.textContent;
+  mainEl.innerHTML = `<h1>${clickedText.charAt(0).toUpperCase() + clickedText.slice(1)}</h1>`;
+});
